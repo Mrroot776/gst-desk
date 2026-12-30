@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152f">
+  <title>Secure document upload · GST Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{font-family:"Plus Jakarta Sans",Segoe UI,Arial,sans-serif;color:#f3f7ff;background:#06122b;font-synthesis:none;font-optical-sizing:auto}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 18% 0%,#153d73 0,transparent 42%),radial-gradient(ellipse at 100% 100%,#1b2c5e 0,transparent 38%),#06122b}
+    .wrap{width:min(100%,560px);animation:appear .5s ease both}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 18px;width:max-content;color:#dce8ff}.brand img{width:42px;height:42px;object-fit:contain}.brand strong{font:700 17px Sora, sans-serif;letter-spacing:.02em}.card{border:1px solid #ffffff20;background:linear-gradient(145deg,#102344f2,#0b1933f5);box-shadow:0 28px 80px #0006;border-radius:22px;padding:34px}.eyebrow{color:#62b6ff;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.15em}.card h1{font:700 clamp(23px,5vw,30px) Sora,sans-serif;margin:9px 0 8px;line-height:1.2}.lead{color:#aabbd8;font-size:14px;line-height:1.6;margin:0 0 24px}.detail{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}.detail div{padding:12px 14px;border:1px solid #ffffff14;background:#ffffff08;border-radius:12px;min-width:0}.detail span{display:block;color:#90a4c7;font-size:10px;text-transform:uppercase;letter-spacing:.09em;font-weight:700;margin-bottom:4px}.detail b{display:block;font-size:13px;overflow-wrap:anywhere}.field{margin:16px 0}.field label{display:block;color:#dce8ff;font-size:12px;font-weight:700;margin-bottom:7px}.required{color:#ffc463}.field input,.field select,.field textarea{font:inherit;width:100%;border:1px solid #ffffff24;background:#07152d;color:#eef4ff;border-radius:10px;padding:12px 13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#43a4ff;box-shadow:0 0 0 3px #2389ef22}.field textarea{resize:vertical;min-height:76px}.file-hint{color:#8fa4c7;font-size:11px;line-height:1.5;margin-top:7px}.btn{display:flex;justify-content:center;align-items:center;gap:9px;width:100%;border:0;border-radius:11px;padding:13px 16px;font:700 14px inherit;color:white;background:linear-gradient(100deg,#168fff,#2c68ff);cursor:pointer;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.progress{height:5px;border-radius:5px;background:#ffffff16;overflow:hidden;margin-top:13px;display:none}.progress i{display:block;height:100%;width:0;background:#e4b75c;transition:width .15s}.message{display:none;margin-top:16px;border-radius:11px;padding:13px;font-size:13px;line-height:1.5}.message.error{display:block;color:#ffd9d9;background:#d23f3f24;border:1px solid #ff676744}.message.success{display:block;color:#d9ffed;background:#20b06c20;border:1px solid #41d99544}.success-mark{font-size:23px;margin-right:6px;color:#67e1a3}.foot{color:#7489ad;text-align:center;font-size:11px;margin:15px 0 0}.invalid{display:none;text-align:center;padding:30px 12px}.invalid-icon{font-size:34px;color:#ffc463}.invalid h2{font:700 21px Sora,sans-serif;margin:12px 0}.invalid p{color:#aabbd8;font-size:13px;line-height:1.6}.upload-form[hidden],.invalid[hidden]{display:none}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:520px){body{padding:15px}.card{padding:25px 20px;border-radius:18px}.detail{grid-template-columns:1fr}.brand{margin-bottom:13px}.brand img{width:36px;height:36px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    .upload-form .btn{font:700 14px "Plus Jakarta Sans",sans-serif}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="brand"><img src="/gst-desk-mark.png" alt=""><strong>GST Desk</strong></div>
+    <section class="card">
+      <div id="loading" class="invalid" style="display:block"><div class="eyebrow">Secure client portal</div><h2>Checking your link…</h2></div>
+      <div id="invalid" class="invalid" hidden><div class="invalid-icon">⚠</div><h2>Link unavailable</h2><p>This upload link is invalid or expired. Please contact your CA firm for a new link.</p></div>
+      <form class="upload-form" id="uploadForm" hidden>
+        <div class="eyebrow">Secure client portal</div>
+        <h1 id="firmName">Document Upload</h1>
+        <p class="lead">Send your requested records securely to your CA firm. You can upload another file after this one completes.</p>
+        <div class="detail"><div><span>Client</span><b id="clientName">—</b></div><div><span>Filing period</span><b id="period">—</b></div></div>
+        <div class="field"><label for="uploadType">Upload type <span class="required">*</span></label><select id="uploadType" required><option>Sales Register</option><option>Purchase Register</option><option selected>Other</option></select></div>
+        <div class="field"><label for="file">Choose file <span class="required">*</span></label><input id="file" type="file" accept=".csv,.xlsx,.xls,.pdf,.png,.jpg,.jpeg" required><div class="file-hint">CSV, Excel, PDF, PNG or JPG · maximum 10 MB per file</div></div>
+        <div class="field"><label for="notes">Notes <span style="color:#90a4c7;font-weight:500">(optional)</span></label><textarea id="notes" maxlength="5000" placeholder="Add a short note for your CA firm"></textarea></div>
+        <button class="btn" id="submitBtn" type="submit"><span>Upload securely</span><span aria-hidden="true">↑</span></button>
+        <div class="progress" id="progress"><i id="progressFill"></i></div>
+        <div class="message" id="message" role="status" aria-live="polite"></div>
+        <p class="foot">Your link is private. Do not forward it to anyone else.</p>
+      </form>
+    </section>
+  </main>
+  <script>
+    (()=>{
+      const token=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'');
+      const form=document.getElementById('uploadForm'),loading=document.getElementById('loading'),invalid=document.getElementById('invalid');
+      const allowed=new Set(['csv','xlsx','xls','pdf','png','jpg','jpeg']);
+      function showMessage(text,kind){const box=document.getElementById('message');box.className='message '+kind;box.textContent=text;}
+      function setBusy(busy){const button=document.getElementById('submitBtn');button.disabled=busy;button.firstElementChild.textContent=busy?'Uploading…':'Upload securely';document.getElementById('progress').style.display=busy?'block':'none';}
+      fetch('/api/public/upload-info/'+encodeURIComponent(token)).then(async response=>{
+        const info=await response.json().catch(()=>({}));if(!response.ok||!info.valid)throw new Error(info.message||'This upload link is invalid or has expired.');
+        document.getElementById('firmName').textContent=info.firmName||'Document Upload';
+        document.getElementById('clientName').textContent=info.clientName||'Client';
+        document.getElementById('period').textContent=info.period||'—';
+        loading.style.display='none';form.hidden=false;
+      }).catch(()=>{loading.style.display='none';invalid.hidden=false;});
+      form.addEventListener('submit',event=>{
+        event.preventDefault();const file=document.getElementById('file').files[0];
+        if(!file){showMessage('Choose a file before uploading.','error');return;}
+        const extension=file.name.split('.').pop().toLowerCase();
+        if(!allowed.has(extension)){showMessage('Choose a CSV, Excel, PDF, PNG or JPG file.','error');return;}
+        if(file.size>10*1024*1024){showMessage('Files must be 10 MB or smaller.','error');return;}
+        const data=new FormData();data.append('upload_type',document.getElementById('uploadType').value);data.append('notes',document.getElementById('notes').value);data.append('file',file);
+        const request=new XMLHttpRequest();request.open('POST','/api/public/upload/'+encodeURIComponent(token));request.responseType='json';setBusy(true);
+        request.upload.onprogress=event=>{if(event.lengthComputable)document.getElementById('progressFill').style.width=Math.round(event.loaded/event.total*100)+'%';};
+        request.onload=()=>{
+          setBusy(false);const result=request.response||{};
+          if(request.status>=200&&request.status<300){showMessage('✓ File uploaded successfully: '+(result.filename||file.name)+'. You may close this page or upload another file.','success');form.reset();document.getElementById('uploadType').value='Other';document.getElementById('progressFill').style.width='100%';}
+          else showMessage(result.error||result.message||'Upload failed. Please try again or contact your CA firm.','error');
+        };
+        request.onerror=()=>{setBusy(false);showMessage('Network error. Check your connection and try again.','error');};
+        request.send(data);
+      });
+    })();
+  </script>
+</body>
+</html>
